@@ -73,3 +73,23 @@ The application will automatically open in your default web browser at http://lo
 
 ## 🌐 Live Deployment
 The application is deployed and accessible here: https://automated-certificate-generation-system.streamlit.app/
+
+## ⚙️ System Design and Workflow
+### Architecture Overview
+
+This application is built as a unified full-stack application using Python and Streamlit.
+
+1. Database Layer: SQLite3 is used as a lightweight, embedded database to store participant records. It initializes automatically on the first run.
+
+2. Application Layer: Streamlit handles both the backend logic and the frontend user interface, including state management for certificate preparation.
+
+3. Rendering Engine: The fpdf2 library is used to programmatically draw the certificate, calculate the 1-year validity date, and render the PDF bytes in-memory.
+
+### Workflow
+1. Data Retrieval: The app queries the SQLite database and displays records in a dashboard using pandas.
+
+2. Selection & Logic: When a user clicks "Generate", the system checks the training_type. If it equals "Recurrent", conditional logic triggers a UI prompt asking the user to select specific completed modules.
+
+3. Generation: Upon confirmation, the data (and any selected modules) are passed to the FPDF engine. The validity date is dynamically calculated as training_date + 365 days.
+
+4. Delivery: The PDF is generated in-memory as a byte string and served to the user via a native browser download prompt.
