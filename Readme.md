@@ -70,3 +70,6 @@ streamlit run app.py
 The application will automatically open in your default web browser at http://localhost:8501.
 
 (Note: The training.db database file will be created automatically in your folder the first time you run the app.)
+
+## 🌐 Live Deployment
+The application is deployed and accessible here: https://automated-certificate-generation-system.streamlit.app/
